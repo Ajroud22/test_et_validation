@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "⏳ Running lint-staged to format and lint your code..."
+
+npx lint-staged
+
+if [ $? -eq 0 ]; then
+  echo "✅ Linting and formatting passed!"
+else
+  echo "❌ Linting and formatting failed. Please fix issues before committing."
+  exit 1
+fi
+
+echo "🚀 Preparing to commit your changes..."
